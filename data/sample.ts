@@ -1,0 +1,3 @@
+import {readFileSync} from 'node:fs'; import {get} from './look.ts'; const ix=JSON.parse(readFileSync('public/data/index.json','utf8'));
+let s=Number(process.argv[2]);const n=Number(process.argv[3]),need=(process.argv[4]??'').split(',').filter(Boolean);let c=0;const f=(w:any,l:string)=>(w.tr[l]??[]).slice(0,4).map((t:any)=>t[0]+(t[2]?'‹'+t[2].join('+')+'›':'')).join(', ')||'–';
+while(c<n){s=(s*1103515245+12345)%2147483648;const w=get(s%ix.length);if(!need.every(l=>w.tr[l]))continue;c++;console.log(`${c}. ${w.lat} [${w.pos[0]??''}] AZ ${f(w,'az')} | RU ${f(w,'ru')} | FA ${f(w,'fa')} | TR ${f(w,'tr')} | EN ${f(w,'en')}`)}

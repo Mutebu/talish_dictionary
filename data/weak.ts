@@ -1,0 +1,4 @@
+import {readFileSync} from 'node:fs'; import {get} from './look.ts'; const N=JSON.parse(readFileSync('public/data/index.json','utf8')).length;
+const cls:Record<string,string[]>={};const cnt:Record<string,number>={};
+for(let i=0;i<N;i++){const w=get(i),t=w.tr.tr?.[0];if(!t)continue;const c=t[2].length>1?'multi':t[2][0][0]==='='?'north':t[2][0];cnt[c]=(cnt[c]??0)+1;(cls[c]??=[]).push(`${w.lat}: ${w.tr.az?.slice(0,3).map((x:any)=>x[0]).join('/')??'–'} [${w.tr.ru?.[0]?.[0]??''}] → ${w.tr.tr.map((x:any)=>x[0]).join(', ')}`)}
+console.log(cnt);for(const c of Object.keys(cls)){console.log('##',c);const L=cls[c];const n=c==='multi'?36:c==='north'?10:46;let s=7;const seen=new Set();while(seen.size<Math.min(n,L.length)){s=(s*1103515245+12345)%2147483648;seen.add(s%L.length)}for(const i of seen)console.log(L[i as number])}
